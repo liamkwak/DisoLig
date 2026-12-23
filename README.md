@@ -1,8 +1,8 @@
 # DisoLig
 
-**QM-guided ligand parameterization for molecular dynamics studies of intrinsically disordered proteins.**
+**QM-guided ligand parameterization for molecular dynamics simulations of small molecule binding to intrinsically disordered proteins.**
 
-DisoLig takes one small molecule as SMILES, SDF or Tripos MOL2. Select the protein force field you plan to use, and DisoLig chooses a ligand force field and water model for the fit. It prepares the isolated ligand. You supply the protein ensemble and assemble the simulation system separately.
+DisoLig takes one small molecule as SMILES, SDF or MOL2 format. Select the protein force field you plan to use, and DisoLig chooses a ligand force field and water model for the fit. It prepares the isolated ligand. You supply the protein ensemble and assemble the simulation system separately.
 
 [User guide](GUIDE.md) · [10074-G5 walkthrough](HELLER.md) · [Water models](WATER_MODELS.md) · [Benchmark](BENCHMARK.md) · [Verification](VERIFICATION.md)
 

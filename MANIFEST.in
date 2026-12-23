@@ -1,0 +1,5 @@
+include prepare_ligand.py README.md GUIDE.md HELLER.md WATER_MODELS.md LICENSE
+include BENCHMARK.md VERIFICATION.md CITATION.cff
+include .github/workflows/ci.yml
+include tests/test_*.py
+include scripts/plot_benchmark.py

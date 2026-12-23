@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite DisoLig and the computational methods and force fields used in your study."
+type: software
+title: DisoLig
+version: "0.9.0"
+authors:
+  - name: "DisoLig contributors"
+repository-code: "https://github.com/liamkwak/DisoLig"
+license: MIT
+abstract: >-
+  DisoLig prepares small-molecule force fields for molecular dynamics studies
+  of intrinsically disordered proteins. It uses quantum mechanical calculations
+  to fit partial charges, bonds, angles and torsions.
+keywords:
+  - molecular dynamics
+  - ligand parameterization
+  - intrinsically disordered proteins
+  - force fields
+  - quantum chemistry

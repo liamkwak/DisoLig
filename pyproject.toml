@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "disolig"
+dynamic = ["version"]
+description = "QM-guided ligand parameterization for molecular dynamics studies of intrinsically disordered proteins"
+readme = "README.md"
+authors = [{name = "DisoLig contributors"}]
+keywords = ["molecular dynamics", "intrinsically disordered proteins", "ligand", "force fields", "quantum chemistry"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["rdkit>=2024.3", "numpy>=1.26", "scipy>=1.14", "openmm>=8.1", "parmed>=4.3,<5", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+ph = ["pkasso==0.6.5"]
+dev = ["pytest>=8", "ruff", "mypy"]
+
+[project.scripts]
+disolig = "disolig.cli:main"
+
+[project.urls]
+Repository = "https://github.com/liamkwak/DisoLig"
+Issues = "https://github.com/liamkwak/DisoLig/issues"
+
+[tool.setuptools]
+packages = ["disolig"]
+
+[tool.setuptools.dynamic]
+version = {attr = "disolig.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+ignore_missing_imports = true
+check_untyped_defs = true

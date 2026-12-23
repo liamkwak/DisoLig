@@ -1,0 +1,56 @@
+name: Test and build
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install the base package and development tools
+        run: python -m pip install '.[dev]' build
+      - name: Check style and types
+        run: |
+          ruff check disolig tests scripts prepare_ligand.py
+          ruff format --check disolig tests scripts prepare_ligand.py
+          mypy disolig tests scripts prepare_ligand.py
+      - name: Run the tests
+        run: python -m pytest -q -rs
+      - name: Build the source archive and wheel
+        run: |
+          python -m build
+          python -m pip install --force-reinstall --no-deps dist/*.whl
+          python -m pip check
+      - name: Verify the installed command and both force field families
+        working-directory: ${{ runner.temp }}
+        run: |
+          disolig --version
+          python -m disolig --help
+          disolig benchmark --help
+          disolig --smiles CCO --as-is --protein-ff a99sb-disp --dry-run --out amber
+          disolig --smiles CCO --as-is --protein-ff charmm22-star --bonded-scope full --dry-run --out charmm
+          python - <<'PY'
+          import json
+          from importlib.metadata import version
+          from pathlib import Path
+
+          for folder, ligand, water in [("amber", "gaff2", "a99sb-disp"), ("charmm", "cgenff", "charmm-tip3p")]:
+              record = json.loads(Path(folder, "manifest.json").read_text())
+              assert record["software"] == {"name": "DisoLig", "version": version("disolig")}
+              assert record["status"] == "planned"
+              assert record["force_field_selection"]["ligand_ff"] == ligand
+              assert record["water"]["selected"] == water
+          assert json.loads(Path("charmm/manifest.json").read_text())["bonded"]["scope"] == "full"
+          assert Path("charmm/cgenff/LIG.mol2").is_file()
+          PY

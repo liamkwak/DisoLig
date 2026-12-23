@@ -58,6 +58,15 @@ MODELS = {
         hoh_deg=math.degrees(1.8081424254418306),
         m_weight=0.1477206094707121,
     ),
+    # OPC3-B uses the OP3 charges and geometry. Its OW–OW LJEDIT override
+    # applies only between waters. Use NONBON for ligand–water mixing.
+    "opc3-b": WaterModel(
+        charges_e=(-0.895170, 0.447585, 0.447585),
+        sigma_A=(2 * 1.781499 / 2 ** (1 / 6), 0.0, 0.0),
+        epsilon_kcal_mol=(0.185188, 0.0, 0.0),
+        oh_A=0.978882,
+        hoh_deg=math.degrees(2 * math.asin(1.598507 / (2 * 0.978882))),
+    ),
     "tip3p": WaterModel(
         charges_e=(-0.834, 0.417, 0.417),
         sigma_A=(3.150752406575124, 0.0, 0.0),

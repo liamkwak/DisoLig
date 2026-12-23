@@ -131,7 +131,7 @@ def test_distinct_model_fits_have_common_charge_vector_and_audit(tmp_path: Path)
     _set_targets(system, targets, "tip3p", _GOAL)
     original = mm.XmlSerializer.serialize(system)
     vectors = []
-    for model in ("tip3p", "opc"):
+    for model in ("tip3p", "opc", "opc3-b"):
         folder = tmp_path / model
         report, q = fit_water(folder, mol, system, targets, model)
         assert report == json.loads((folder / "fit.json").read_text())
@@ -154,6 +154,7 @@ def test_distinct_model_fits_have_common_charge_vector_and_audit(tmp_path: Path)
             assert float(row["candidate_distance_A"]) == pytest.approx(r, abs=1e-6)
         vectors.append(q)
     assert not np.allclose(vectors[0], vectors[1])
+    assert not np.allclose(vectors[1], vectors[2])
     assert original == mm.XmlSerializer.serialize(system)
 
 

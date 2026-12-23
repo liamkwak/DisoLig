@@ -33,7 +33,7 @@ For the default **pKasso prediction at pH 7.4**, install `python -m pip install 
 | CHARMM36m | `charmm36m` | CGenFF | CHARMM-modified TIP3P |
 | CHARMM22* | `charmm22-star` | CGenFF | CHARMM-modified TIP3P |
 
-The [force field guide](GUIDE.md#choose-a-force-field) explains charge conventions and water overrides. For an OpenFF Sage starting model with fitted ESP charges, use `--ff openff` on its own.
+The [force field guide](GUIDE.md#choose-a-force-field) explains charge conventions and water overrides. To compare OPC and OPC3-B, add `--water-model opc --water-model opc3-b`. The first model supplies charges for subsequent fitting. For an OpenFF Sage starting model with fitted ESP charges, use `--ff openff` on its own.
 
 With CGenFF, the default bonded fit targets explicitly penalized terms. To preview regularized fitting of all supported bonds and angles, run the following command.
 

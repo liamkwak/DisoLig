@@ -25,7 +25,7 @@ To compare [water models](WATER_MODELS.md), repeat `--water-model`. Each model r
 
 ```bash
 disolig --smiles 'CO' --as-is \
-  --water-model a99sb-disp --water-model opc --water-model tip3p --water-model tip4p-d \
+  --water-model a99sb-disp --water-model opc --water-model opc3-b --water-model tip3p --water-model tip4p-d \
   --dry-run --out runs/preview-water
 ```
 

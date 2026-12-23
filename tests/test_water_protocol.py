@@ -25,6 +25,8 @@ def test_separate_water_models_and_scan_levels(tmp_path: Path) -> None:
         "--water-model",
         "OPC",
         "--water-model",
+        "OPC3-B",
+        "--water-model",
         "TIP4P-D",
         "--water-starts",
         "2",
@@ -38,7 +40,7 @@ def test_separate_water_models_and_scan_levels(tmp_path: Path) -> None:
     state = json.loads((root / "manifest.json").read_text())
     assert state["status"] == state["water"]["status"] == "planned"
     assert state["water"]["selected"] == "opc"
-    assert set(state["water"]["probe_parameters"]) == {"opc", "tip4p-d"}
+    assert set(state["water"]["probe_parameters"]) == {"opc", "opc3-b", "tip4p-d"}
     req = json.loads((root / "water/qm/request.json").read_text())
     assert req["method"] == state["hessian"]["method"] == "r2scan3c/def2-mtzvpp"
     assert state["hessian"]["dft_grid"] == [175, 1454]

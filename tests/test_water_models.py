@@ -42,6 +42,22 @@ def test_des_against_gromacs_settles_and_nonbonded(name, q, eps):
     np.testing.assert_allclose(xyz[3], [0.1546, 0.0, 0.0])
 
 
+def test_opc3_b_against_amber_op3_and_ligand_mixing():
+    model = MODELS["opc3-b"]
+    o, h1, h2 = model.sites(POSE)
+    assert model.charges_e == (-0.895170, 0.447585, 0.447585)
+    assert np.linalg.norm(h1 - o) == pytest.approx(0.978882)
+    assert np.linalg.norm(h1 - h2) == pytest.approx(1.598507)
+    assert model.epsilon_kcal_mol[1:] == (0.0, 0.0)
+    # Compare the mixed LJ energy at the AMBER minimum for a ligand atom
+    # with Rmin/2 = 1.9 Å and epsilon = 0.11 kcal/mol.
+    sigma = (model.sigma_A[0] + 2 * 1.9 / 2 ** (1 / 6)) / 2
+    x = (sigma / (1.9 + 1.781499)) ** 6
+    energy = 4 * np.sqrt(0.11 * model.epsilon_kcal_mol[0]) * (x**2 - x)
+    assert energy == pytest.approx(-np.sqrt(0.11 * 0.185188))
+    assert model.sigma_A[0] == pytest.approx(3.17427035)
+
+
 def test_ff03w_sc_changes_only_ligand_water_lj_well_depth():
     plain, scaled = MODELS["tip4p-2005"], MODELS["ff03w-sc"]
     assert plain.charges_e == scaled.charges_e == (0.0, 0.5564, 0.5564, -1.1128)

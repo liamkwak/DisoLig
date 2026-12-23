@@ -14,11 +14,11 @@ uses `charmm-tip3p`. An explicit `--water-model` overrides the default probe. Fo
 also selects GAFF2.
 
 To compare probes, repeat `--water-model` in the order you want. This preview requests
-a99SB-disp water and OPC for the same ligand.
+a99SB-disp water, OPC and OPC3-B for the same ligand.
 
 ```bash
 disolig --smiles CO --as-is --protein-ff a99sb-disp \
-  --water-model a99sb-disp --water-model opc \
+  --water-model a99sb-disp --water-model opc --water-model opc3-b \
   --dry-run --out water-preview
 ```
 
@@ -44,6 +44,7 @@ Geometry values marked ≈ are rounded for display.
 | `tip4p-2005` | 0.9572 | 104.52 | ≈0.1546 | 0 | 0.5564 | −1.1128 | 3.15890 | 0.774898 / 4.184 |
 | `ff03w-sc` | 0.9572 | 104.52 | ≈0.1546 | 0 | 0.5564 | −1.1128 | 3.15890 | 0.93762658 / 4.184 |
 | `opc` | 0.87243313 | ≈103.59893 | 0.15939833 | 0 | 0.679142 | −1.358284 | 3.166552081964338 | 0.212800813 |
+| `opc3-b` | 0.978882 | ≈109.47116 | — | −0.895170 | 0.447585 | — | ≈3.17427035 | 0.185188 |
 | `tip3p` | 0.9572 | 104.52 | — | −0.834 | 0.417 | — | 3.150752406575124 | 0.152 |
 | `charmm-tip3p` | 0.9572 | 104.52 | — | −0.834 | 0.417 | — | 3.150574226831496 | 0.1521 |
 
@@ -108,7 +109,12 @@ only for mixing with ligand types in this probe. Water–water energies require 
 - **OPC.** [Izadi, Anandakrishnan and Onufriev](https://doi.org/10.1021/jz501780a)
   describe the four-site model. Geometry, charges, virtual weights and oxygen parameters follow
   [OpenMM 8.6.0 opc.xml](https://github.com/openmm/openmm/blob/8.6.0/wrappers/python/openmm/app/data/opc.xml).
-  OPC3 is a separate model.
+- **OPC3-B.** The [three-site model](https://doi.org/10.1021/acs.jctc.3c00297) uses
+  [AMBER's OP3 template](https://github.com/HFChenLab/OPC3-B/blob/bf5f3dabad55805db7b4ecd43f15aeef6525a5f6/leaprc.water.opc3b)
+  for charges. The [authors’ parameters](https://github.com/HFChenLab/OPC3-B/blob/bf5f3dabad55805db7b4ecd43f15aeef6525a5f6/frcmod.opc3b)
+  give O–H and H–H lengths of 0.978882 and 1.598507 Å and oxygen Rmin/2 of 1.781499 Å.
+  Ligand–water mixing uses ε = 0.185188 kcal/mol. The OW–OW override of 0.163406 kcal/mol
+  applies only between waters.
 - **TIP3P variants.** The standard probe uses [OpenMM 8.6.0 tip3p.xml](https://github.com/openmm/openmm/blob/8.6.0/wrappers/python/openmm/app/data/tip3p.xml).
   The modified CHARMM probe uses the OT and HT terms in the separate LennardJonesForce section
   of [OpenMM 8.6.0 charmm36/water.xml](https://github.com/openmm/openmm/blob/8.6.0/wrappers/python/openmm/app/data/charmm36/water.xml).

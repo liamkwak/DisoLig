@@ -59,12 +59,12 @@ Automatic CGenFF scans select up to one eligible proper torsion per central bond
 
 ## Compare water models
 
-To preview four separate fits with OpenFF Sage, reuse the prepared SDF and request a higher-level electrostatic potential (ESP) for the starting charges.
+To preview five separate fits with OpenFF Sage, reuse the prepared SDF and request a higher-level electrostatic potential (ESP) for the starting charges.
 
 ```bash
 disolig --sdf g5-preview/ligand.sdf --as-is --expected-charge 0 \
   --ff openff --esp-level wb97m-v-def2-tzvpp \
-  --water-model a99sb-disp --water-model opc \
+  --water-model a99sb-disp --water-model opc --water-model opc3-b \
   --water-model tip3p --water-model tip4p-d \
   --dry-run --out g5-openff-preview
 ```

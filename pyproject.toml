@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "disolig"
 dynamic = ["version"]
-description = "QM-guided ligand parameterization for molecular dynamics studies of intrinsically disordered proteins"
+description = "QM-guided ligand parameterization for molecular dynamics simulations of small molecule binding to intrinsically disordered proteins."
 readme = "README.md"
 authors = [{name = "DisoLig contributors"}]
 keywords = ["molecular dynamics", "intrinsically disordered proteins", "ligand", "force fields", "quantum chemistry"]

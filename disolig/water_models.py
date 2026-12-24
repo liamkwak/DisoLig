@@ -1,4 +1,4 @@
-"""Rigid water probes for ligand–water pair energies. See WATER_MODELS.md for sources."""
+"""Rigid water probes for ligand–water pair energies. See docs/water.md for sources."""
 
 import math
 from dataclasses import dataclass

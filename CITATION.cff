@@ -7,10 +7,7 @@ authors:
   - name: "DisoLig contributors"
 repository-code: "https://github.com/liamkwak/DisoLig"
 license: MIT
-abstract: >-
-  DisoLig prepares small-molecule force fields for molecular dynamics studies
-  of intrinsically disordered proteins. It uses quantum mechanical calculations
-  to fit partial charges, bonds, angles and torsions.
+abstract: QM-guided ligand parameterization for molecular dynamics simulations of small molecule binding to intrinsically disordered proteins.
 keywords:
   - molecular dynamics
   - ligand parameterization
